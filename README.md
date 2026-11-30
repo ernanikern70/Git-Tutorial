@@ -83,7 +83,9 @@ temp/
 
 O arquivo também pode voltar ao estado _untracked_ caso seja executado ```_git rm --cached file_```.
 
-Um arquivo pertence a apenas um estado por vez, mas diferentes arquivos podem estar em estados distintos simultaneamente. 
+Um arquivo pode ter alterações _staged_, e posteriormente, receber novas alterações no diretório de trabalho. Nesse caso, parte das mudanças estará _staged_ e outra parte estará _modified_.
+
+O comando _git add_ adiciona as alterações atuais à área de _staging_. O comando _git commit_ registra no histórico o conteúdo que está _staged_.
 
 #### Branches: 
 
@@ -93,7 +95,7 @@ Por exemplo, em um projeto surge a necessidade de desenvolver uma funcionalidade
 
 Neste exemplo, cada _branch_ é independente das outras, e as alterações não afetam as demais. 
 
-No momento em que se deseja mesclar o trabalho de um _branch_ ao histórico principal (_main_), é usado o comando __git merge branch__ -, e o _branch main_ absorve as alterações.
+No momento em que se deseja mesclar o trabalho de um _branch_ ao histórico principal (_main_), é usado o comando __git merge branch__, e o _branch main_ absorve as alterações.
 
 #### DETACHED HEAD: 
 
@@ -162,8 +164,9 @@ As opção de solução são:
 
 - Desistir do _merge_: 
 ```
-git merge --abort  # ou
-git reset --hard
+git merge --abort # tenta cancelar o _merge_ em andamento e retornar ao estado anterior à operação
+    ou
+git reset --hard # redefine o índice e o diretório de trabalho para o _commit_ indicado, descartando alterações locais.
 ```
 
 - Caso o conflito seja em poucas linhas de um arquivo, pode-se editá-lo diretamente ou manter apenas o conteúdo desejado, eliminando as linhas com '<<<<<<<', '>>>>>' e '======='. 
@@ -406,7 +409,7 @@ git stash pop [stash@{n}]
 
 Este é o comando para trazer um repositório remoto para a máquina local.  
 
-Por padrão, ele faz um '_git fetch + git merge_', ou seja, se o repositório remoto tiver alterações ausentes no repositório local, e o repositório local tiver outras alterações ausentes no remoto, desde que não sejam conflitantes (nas mesmas linhas do mesmo arquivo), as alterações locais _não serão perdidas_, como ocorreria com o _git push_, por exemplo. 
+O comando _git pull_ executa, conceitualmente, um _git fetch_ seguido da integração das alterações recebidas. Essa integração pode ocorrer por _merge_ ou _rebase_, dependendo das opções informadas e da configuração do Git. 
 
 Caso as diferenças sejam conflitantes, então deverá ser tratado manualmente.  
 
@@ -448,6 +451,8 @@ Após executado o _rebase_, voltar ao _branch_ _main_ e executar o _merge_:
 git switch main
 git merge dev
 ```
+
+O _rebase_ reescreve o histórico, criando novos _commits_ com novos hashes. Evite realizar _rebase_ em _commits_ que já foram compartilhados com outras pessoas, a menos que exista um acordo sobre essa operação.
 
 ##### Conflitos no _rebase_
 
@@ -590,6 +595,8 @@ Para evitar isso, o usuário pode usar ```git pull --rebase```, que traz os _com
 #### Fast-Forward
 
 O _fast-forward_ acontece quando você faz um _merge_ ou _pull_, e a _branch_ de destino não tem _commits_ novos em relação à _branch_ de origem.
+
+O _fast-forward_ acontece quando a _branch_ de destino é ancestral da _branch_ de origem. Nesse caso, o Git pode simplesmente avançar a referência da _branch_ de destino até o _commit_ mais recente, sem criar um _commit_ de _merge_.
 
 Ou seja, o histórico da _branch_ é linear, então o Git só precisa “mover o ponteiro” para o _commit_ mais recente, sem criar um _commit de merge_ extra.
 
@@ -762,7 +769,12 @@ Date:   Tue Sep 9 12:02:06 2025 -0300
 ```
 No momento em que o _commit_ problemático for encontrado, o \<hash\> será mostrado em amarelo, conforme último prompt acima:
 
-Para resolver, rodar ```git bisect reset``` para finalizar o _bisect_, e rodar um ```git rebase --interactive``` e marcar com _drop_ o _commit_ indesejado. 
+O _bisect_ identifica o primeiro _commit_ que introduziu o problema. Isso não significa que a solução seja necessariamente apagar esse _commit_ do histórico.
+
+Dependendo do contexto, pode ser melhor:
+- Corrigir o código em um novo _commit_.
+- Usar _git revert_ para desfazer a alteração.
+- Fazer um _rebase_ interativo, caso seja um histórico privado e ainda não compartilhado.
 
 <sub>[⬆](#sumário)</sub>
 ---
@@ -889,7 +901,7 @@ git push origin main
 
 Por padrão, o Git cria o _branch_ principal como _main_, isso é apenas uma nomenclatura, e pode ser alterado com: 
 ```
-git config init.defaultBranch <branch>
+git config --global init.defaultBranch <branch>
 ```
 
 Caso o projeto sofra alterações no servidor (esteja 'à frente' do projeto local), é preciso atualizá-lo (puxá-lo) para o projeto local: 
@@ -900,7 +912,7 @@ git pull <origin> <main>
 <sub>[⬆](#sumário)</sub>
 ---
 <!--
- " }}}
+  " }}}
 -->
 <!--
 " Comandos úteis --------------------- {{{
@@ -1248,7 +1260,7 @@ git pull <origin> <main>
 <sub>[⬆](#sumário)</sub>
 ---
 <!--
-" }}}
+" }}} 
 -->
 <!--
 " Ferramentas Gráficas ---------------------------- {{{ 
