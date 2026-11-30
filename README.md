@@ -123,6 +123,8 @@ O _merge_ sempre deve ser executado no _branch_ de destino; o conteúdo de um _b
 
 A realização do _merge_ não faz o _push_ para o servidor, é apenas local. 
 
+O _merge_ mantém as ramificações de _commits, ao contrário do _rebase_, que aplica os novos _commits_ de forma linear.
+
 ##### Passo a passo para execução de merge: 
 
 Partindo do _branch_ _main_, com _commit_ executado:
@@ -307,6 +309,8 @@ git tag -a -m "Tag criada v0.2" v2
 #### Git stash: 
 
 O _stash_ é uma funcionalidade do git que permite salvar em memória alterações que não estão prontas para _commit_, para que seja possível trabalhar em outro _branch_, por exemplo. 
+
+O _stash_ usa uma pilha LIFO, onde cada elemento novo recebe o índice '0' e os demais tem seu índice aumentado em uma unidade. 
 
 Estando no _branch_ de trabalho, com as alterações feitas (estas precisam ser rastreadas), para incluir no _stash_: 
 ```
