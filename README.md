@@ -119,9 +119,13 @@ No _DETACHED HEAD_, existem duas possibilidades:
 
 O __merge__ é um dos principais comandos do _git_, que faz a 'união' entre um _branch_ em outro _branch_, que pode ser ou não o _main_. 
 
-A mecânica do _git merge_ opera sob duas formas fundamentais de integração: o avanço rápido (_fast-forward_) e a mesclagem de três vias (_three-way merge_). O avanço rápido ocorre quando não houve nenhuma alteração ou _commit_ no _branch_ receptor desde o momento em que o _branch_ da funcionalidade foi criado. Como não há bifurcação ou divergência de histórico, o Git não cria um novo _commit_; ele simplesmente desloca o ponteiro do _branch_ receptor para a frente, fazendo-o apontar para o mesmo _commit_ final do _branch_ incorporado. Essa operação é limpa e linear por definição.
+A mecânica do _git merge_ opera sob duas formas fundamentais de integração: o avanço rápido (_fast-forward_) e a mesclagem de três vias (_three-way merge_). 
 
-Por outro lado, se novos _commits_ foram gravados no _branch_ receptor enquanto você trabalhava em paralelo na sua funcionalidade, os históricos se tornaram divergentes. Nessa situação, o avanço rápido é impossível. O Git recorre então ao algoritmo de mesclagem de três vias, comparando o _commit_ ancestral comum entre os dois ramos, o _commit_ mais recente do _branch_ receptor e o _commit_ mais recente do _branch_ que está sendo integrado. O resultado dessa união é a criação de um novo _commit_ específico, denominado _merge commit_. Esse _commit_ especial possui uma assinatura topológica inconfundível: ele carrega pelo menos dois _commits_ pais, amarrando as duas histórias e preservando de forma cronológica e fidedigna exatamente quando a ramificação aconteceu e quando ela foi unificada.
+O avanço rápido ocorre quando não houve nenhuma alteração ou _commit_ no _branch_ receptor desde o momento em que o _branch_ da funcionalidade foi criado. Como não há bifurcação ou divergência de histórico, o Git não cria um novo _commit_; ele simplesmente desloca o ponteiro do _branch_ receptor para a frente, fazendo-o apontar para o mesmo _commit_ final do _branch_ incorporado. Essa operação é limpa e linear por definição.
+
+Por outro lado, se novos _commits_ foram gravados no _branch_ receptor enquanto você trabalhava em paralelo na sua funcionalidade, os históricos se tornaram divergentes. Nessa situação, o avanço rápido é impossível. 
+O Git recorre então ao algoritmo de mesclagem de três vias, comparando o _commit_ ancestral comum entre os dois ramos, o _commit_ mais recente do _branch_ receptor e o _commit_ mais recente do _branch_ que está sendo integrado. 
+O resultado dessa união é a criação de um novo _commit_ específico, denominado _merge commit_. Esse _commit_ especial possui uma assinatura topológica inconfundível: ele carrega pelo menos dois _commits_ pais, amarrando as duas histórias e preservando de forma cronológica e fidedigna exatamente quando a ramificação aconteceu e quando ela foi unificada.
 
 O _merge_ sempre deve ser executado no _branch_ de destino; o conteúdo de um _branch_ é mesclado no _branch_ atual.  
 
