@@ -123,7 +123,7 @@ O _merge_ sempre deve ser executado no _branch_ de destino; o conteúdo de um _b
 
 A realização do _merge_ não faz o _push_ para o servidor, é apenas local. 
 
-O _merge_ mantém as ramificações de _commits, ao contrário do _rebase_, que aplica os novos _commits_ de forma linear.
+O _merge_ mantém as ramificações de _commits_, ao contrário do _rebase_, que aplica os novos _commits_ de forma linear.
 
 ##### Passo a passo para execução de merge: 
 
