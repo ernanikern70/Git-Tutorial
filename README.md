@@ -157,6 +157,181 @@ Partindo do _branch_ _main_, com _commit_ executado:
 
 A realização do _merge_ não faz o _push_ para o servidor.
 
+#### Rebase
+
+Em projetos onde há fluxos de colaboração com vários _branches_, é comum ocorrer situações onde um colaborador cria um _branch_ de testes, a partir de um _commit_ do _main_, por exemplo, e após isso o _main_ segue recebendo _commits_. 
+
+No momento em que esse colaborador, após ter feito alguns _commits_ no _branch_ de testes, fizer um _merge_ no _main_, este último estará num ponto mais adiantado em relação ao da origem do _branch_ teste, e esse _merge_ criará o que chamamos '_merge de commit_', deixando o histórico '_não linear_', conforme figura abaixo: 
+
+![Branch não linear](images/branch-nao-linear.png)
+
+Visualizando _branches_ não lineares pelos logs: 
+
+Na primeira imagem, o _branch_ _main_ teve 2 _commits_ a partir de _origin_, onde foi criado o _branch teste_; no meio, o _branch teste_ também teve 2 _commits_ após o _commit zerado_ do _main_. Após executar '_git merge teste_' a partir do _main_, foi gerado um _commit_ extra, o _Merge branch 'teste'_, conforme última imagem.
+
+![Branch main](images/branch-main.png)![Branch teste](images/branch-teste.png) 
+![branch-merge](images/branch-merge.png)
+
+Os históricos não lineares facilitam os conflitos de _merge_, e tornam os logs complexos, dificultando o rastreio de mudanças. 
+
+O _rebase_ permite reaplicar commits de um _branch_ sobre outra base (normalmente a principal), criando um histórico linear, sem merges intermediários:
+
+![Branch linear](images/rebase-2.png)
+
+Dessa forma, é como se o _branch_ 'teste' tivesse sido criado após o último commit do main (com sua __base__ nesse commit). 
+
+Exemplo usando _rebase_:
+
+Nas imagens abaixo temos os logs do _branch_ _main_, com 2 commits após o _origin_, a _branch_ _dev_, também com 2 _commits_ após o _origin_. 
+
+![rebase-main](images/rebase-main.png)![rebase-dev](images/rebase-dev.png)
+
+Para aplicar o rebase, vamos ao _branch_ _dev_, e rodamos ```git rebase main```, para __trazer__ os commits de _main_ para o _branch_ _dev_, e o resultado é esse:  
+
+![rebase-dev-main](images/rebase-dev-main.png)
+
+Após executado o _rebase_, voltar ao _branch_ _main_ e executar o _merge_:
+```
+git switch main
+git merge dev
+```
+
+O _rebase_ reescreve o histórico, criando novos _commits_ com novos hashes. Evite realizar _rebase_ em _commits_ que já foram compartilhados com outras pessoas, a menos que exista um acordo sobre essa operação.
+
+##### Conflitos no _rebase_
+
+Em caso de conflito:
+
+```
+git rebase --abort  # cancela o rebase
+```
+
+Resolver o conflito manualmente.
+```
+git rebase --continue  # retoma a execução do rebase
+```
+
+##### git rebase --interactive
+
+Existem situações em que um projeto é editado várias vezes em algum período de tempo, e cada alteração recebe um _commit_, para não ser perdida. Isso gera um log com vários _commits_ referentes a um mesmo arquivo, geralmente, que após estarem na sua versão definitiva, ficará relacionada com todos os diversos _commits_. Isso dificulta uma pesquisa, por exemplo, se queremos descobrir em qual _commit_ uma determinada mudança foi feita:  
+
+```
+ $ ▶ git log --oneline -10
+ c3c745a (HEAD -> main) versão 1.3
+ ff35442 versão 1.2
+ 32b5b8d versão 1.1
+ cfe555b versão 1
+ 088d033 (origin/main) lorem-ipsum.txt inicial
+```
+
+Esses _commits_ relacionados podem ser 'reorganizados' ou 'agrupados', usando o comando ```git rebase --interactive [HEAD~n]```, que abrirá o editor de textos do Git com as seguintes opções: 
+```
+pick cfe555b versão 1                                                   
+pick 32b5b8d versão 1.1
+pick ff35442 versão 1.2
+pick c3c745a versão 1.3
+           
+# Rebase 088d033..c3c745a onto 088d033 (4 commands)
+#
+# Commands:
+# p, pick <commit> = use commit
+# r, reword <commit> = use commit, but edit the commit message
+# e, edit <commit> = use commit, but stop for amending
+# s, squash <commit> = use commit, but meld into previous commit
+# f, fixup [-C | -c] <commit> = like "squash" but keep only the previous
+#                    commit's log message, unless -C is used, in which case
+#                    keep only this commit's message; -c is same as -C but
+#                    opens the editor
+# x, exec <command> = run command (the rest of the line) using shell
+# b, break = stop here (continue rebase later with 'git rebase --continue')
+# d, drop <commit> = remove commit
+# l, label <label> = label current HEAD with a name
+# t, reset <label> = reset HEAD to a label
+# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
+#         create a merge commit using the original merge commit's
+#         message (or the oneline, if no original merge commit was
+#         specified); use -c <commit> to reword the commit message
+# u, update-ref <ref> = track a placeholder for the <ref> to be updated
+#                       to this position in the new commits. The <ref> is
+#                       updated at the end of the rebase
+#
+# These lines can be re-ordered; they are executed from top to bottom.
+#
+# If you remove a line here THAT COMMIT WILL BE LOST.
+#
+# However, if you remove everything, the rebase will be aborted.
+
+```
+No arquivo interativo, os _commits_ são mostrados do mais antigo ao mais novo, e é _boa prática_ marcar o mais antigo como _pick_, e os demais como _squash_ ou _fixup_.  
+
+Os _commits_ marcados como _squash_ ou _fixup_ serão fundidos ao _commit_ com _pick_ anterior. 
+
+As opções informadas no arquivo são auto explicativas, mas no nosso caso, a principal opção seria o _squash_, que faz um _meld_ (merge) dos _commits_:
+```
+pick cfe555b versão 1
+squash 32b5b8d versão 1.1
+squash ff35442 versão 1.2
+squash c3c745a versão 1.3
+       
+# Rebase 088d033..c3c745a onto 088d033 (4 commands)
+#
+# Commands: (...)
+```
+
+Ao salvar o arquivo, o editor solicitará a edição das mensagens de _commit_:
+```
+# This is a combination of 4 commits.                                                                                 
+# This is the 1st commit message:
+   
+versão 1
+         
+# This is the commit message #2:
+              
+versão 1.1 
+                    
+# This is the commit message #3:
+                        
+versão 1.2 
+                              
+# This is the commit message #4:
+                                   
+versão 1.3 
+                                        
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# Date:      Tue Sep 9 09:02:30 2025 -0300
+#
+# interactive rebase in progress; onto 088d033
+# Last commands done (4 commands done):
+#    squash ff35442 versão 1.2
+#    squash c3c745a versão 1.3
+# No commands remaining.
+
+Caso as diferenças sejam conflitantes, então deverá ser tratado manualmente.  
+
+# You are currently rebasing branch 'main' on '088d033'.
+#
+# Changes to be committed:
+#   modified:   lorem-ipsum.txt
+#
+```
+
+Após salvar o arquivo, o _rebase_ finalizará com sucesso: 
+```
+▶ $ ▶ git rebase --interactive
+[detached HEAD 491e493] versão 1.3
+ Date: Tue Sep 9 09:02:30 2025 -0300
+  1 file changed, 4 insertions(+), 2 deletions(-)
+  Successfully rebased and updated refs/heads/main.
+```
+
+E o log do Git será esse:  
+```
+▶ $ ▶ git log --oneline -10
+491e493 (HEAD -> main) versão 1.3
+088d033 (origin/main) lorem-ipsum.txt inicial
+```
 ##### Conflitos no merge: 
 
 Podem ocorrer conflitos entre _branches_ ao fazer um _merge_, p. ex., se um arquivo possui edições distintas num mesmo trecho. 
@@ -424,180 +599,6 @@ Este é o comando para trazer um repositório remoto para a máquina local.
 
 O comando _git pull_ executa, conceitualmente, um _git fetch_ seguido da integração das alterações recebidas. Essa integração pode ocorrer por _merge_ ou _rebase_, dependendo das opções informadas e da configuração do Git. 
 
-Caso as diferenças sejam conflitantes, então deverá ser tratado manualmente.  
-
-#### Rebase
-
-Em projetos onde há fluxos de colaboração com vários _branches_, é comum ocorrer situações onde um colaborador cria um _branch_ de testes, a partir de um _commit_ do _main_, por exemplo, e após isso o _main_ segue recebendo _commits_. 
-
-No momento em que esse colaborador, após ter feito alguns _commits_ no _branch_ de testes, fizer um _merge_ no _main_, este último estará num ponto mais adiantado em relação ao da origem do _branch_ teste, e esse _merge_ criará o que chamamos '_merge de commit_', deixando o histórico '_não linear_', conforme figura abaixo: 
-
-![Branch não linear](images/branch-nao-linear.png)
-
-Visualizando _branches_ não lineares pelos logs: 
-
-Na primeira imagem, o _branch_ _main_ teve 2 _commits_ a partir de _origin_, onde foi criado o _branch teste_; no meio, o _branch teste_ também teve 2 _commits_ após o _commit zerado_ do _main_. Após executar '_git merge teste_' a partir do _main_, foi gerado um _commit_ extra, o _Merge branch 'teste'_, conforme última imagem.
-
-![Branch main](images/branch-main.png)![Branch teste](images/branch-teste.png) 
-![branch-merge](images/branch-merge.png)
-
-Os históricos não lineares facilitam os conflitos de _merge_, e tornam os logs complexos, dificultando o rastreio de mudanças. 
-
-O _rebase_ permite reaplicar commits de um _branch_ sobre outra base (normalmente a principal), criando um histórico linear, sem merges intermediários:
-
-![Branch linear](images/rebase-2.png)
-
-Dessa forma, é como se o _branch_ 'teste' tivesse sido criado após o último commit do main (com sua __base__ nesse commit). 
-
-Exemplo usando _rebase_:
-
-Nas imagens abaixo temos os logs do _branch_ _main_, com 2 commits após o _origin_, a _branch_ _dev_, também com 2 _commits_ após o _origin_. 
-
-![rebase-main](images/rebase-main.png)![rebase-dev](images/rebase-dev.png)
-
-Para aplicar o rebase, vamos ao _branch_ _dev_, e rodamos ```git rebase main```, para __trazer__ os commits de _main_ para o _branch_ _dev_, e o resultado é esse:  
-
-![rebase-dev-main](images/rebase-dev-main.png)
-
-Após executado o _rebase_, voltar ao _branch_ _main_ e executar o _merge_:
-```
-git switch main
-git merge dev
-```
-
-O _rebase_ reescreve o histórico, criando novos _commits_ com novos hashes. Evite realizar _rebase_ em _commits_ que já foram compartilhados com outras pessoas, a menos que exista um acordo sobre essa operação.
-
-##### Conflitos no _rebase_
-
-Em caso de conflito:
-
-```
-git rebase --abort  # cancela o rebase
-```
-
-Resolver o conflito manualmente.
-```
-git rebase --continue  # retoma a execução do rebase
-```
-
-##### git rebase --interactive
-
-Existem situações em que um projeto é editado várias vezes em algum período de tempo, e cada alteração recebe um _commit_, para não ser perdida. Isso gera um log com vários _commits_ referentes a um mesmo arquivo, geralmente, que após estarem na sua versão definitiva, ficará relacionada com todos os diversos _commits_. Isso dificulta uma pesquisa, por exemplo, se queremos descobrir em qual _commit_ uma determinada mudança foi feita:  
-
-```
- $ ▶ git log --oneline -10
- c3c745a (HEAD -> main) versão 1.3
- ff35442 versão 1.2
- 32b5b8d versão 1.1
- cfe555b versão 1
- 088d033 (origin/main) lorem-ipsum.txt inicial
-```
-
-Esses _commits_ relacionados podem ser 'reorganizados' ou 'agrupados', usando o comando ```git rebase --interactive [HEAD~n]```, que abrirá o editor de textos do Git com as seguintes opções: 
-```
-pick cfe555b versão 1                                                   
-pick 32b5b8d versão 1.1
-pick ff35442 versão 1.2
-pick c3c745a versão 1.3
-           
-# Rebase 088d033..c3c745a onto 088d033 (4 commands)
-#
-# Commands:
-# p, pick <commit> = use commit
-# r, reword <commit> = use commit, but edit the commit message
-# e, edit <commit> = use commit, but stop for amending
-# s, squash <commit> = use commit, but meld into previous commit
-# f, fixup [-C | -c] <commit> = like "squash" but keep only the previous
-#                    commit's log message, unless -C is used, in which case
-#                    keep only this commit's message; -c is same as -C but
-#                    opens the editor
-# x, exec <command> = run command (the rest of the line) using shell
-# b, break = stop here (continue rebase later with 'git rebase --continue')
-# d, drop <commit> = remove commit
-# l, label <label> = label current HEAD with a name
-# t, reset <label> = reset HEAD to a label
-# m, merge [-C <commit> | -c <commit>] <label> [# <oneline>]
-#         create a merge commit using the original merge commit's
-#         message (or the oneline, if no original merge commit was
-#         specified); use -c <commit> to reword the commit message
-# u, update-ref <ref> = track a placeholder for the <ref> to be updated
-#                       to this position in the new commits. The <ref> is
-#                       updated at the end of the rebase
-#
-# These lines can be re-ordered; they are executed from top to bottom.
-#
-# If you remove a line here THAT COMMIT WILL BE LOST.
-#
-# However, if you remove everything, the rebase will be aborted.
-
-```
-No arquivo interativo, os _commits_ são mostrados do mais antigo ao mais novo, e é _boa prática_ marcar o mais antigo como _pick_, e os demais como _squash_ ou _fixup_.  
-
-Os _commits_ marcados como _squash_ ou _fixup_ serão fundidos ao _commit_ com _pick_ anterior. 
-
-As opções informadas no arquivo são auto explicativas, mas no nosso caso, a principal opção seria o _squash_, que faz um _meld_ (merge) dos _commits_:
-```
-pick cfe555b versão 1
-squash 32b5b8d versão 1.1
-squash ff35442 versão 1.2
-squash c3c745a versão 1.3
-       
-# Rebase 088d033..c3c745a onto 088d033 (4 commands)
-#
-# Commands: (...)
-```
-
-Ao salvar o arquivo, o editor solicitará a edição das mensagens de _commit_:
-```
-# This is a combination of 4 commits.                                                                                 
-# This is the 1st commit message:
-   
-versão 1
-         
-# This is the commit message #2:
-              
-versão 1.1 
-                    
-# This is the commit message #3:
-                        
-versão 1.2 
-                              
-# This is the commit message #4:
-                                   
-versão 1.3 
-                                        
-# Please enter the commit message for your changes. Lines starting
-# with '#' will be ignored, and an empty message aborts the commit.
-#
-# Date:      Tue Sep 9 09:02:30 2025 -0300
-#
-# interactive rebase in progress; onto 088d033
-# Last commands done (4 commands done):
-#    squash ff35442 versão 1.2
-#    squash c3c745a versão 1.3
-# No commands remaining.
-# You are currently rebasing branch 'main' on '088d033'.
-#
-# Changes to be committed:
-#   modified:   lorem-ipsum.txt
-#
-```
-
-Após salvar o arquivo, o _rebase_ finalizará com sucesso: 
-```
-▶ $ ▶ git rebase --interactive
-[detached HEAD 491e493] versão 1.3
- Date: Tue Sep 9 09:02:30 2025 -0300
-  1 file changed, 4 insertions(+), 2 deletions(-)
-  Successfully rebased and updated refs/heads/main.
-```
-
-E o log do Git será esse:  
-```
-▶ $ ▶ git log --oneline -10
-491e493 (HEAD -> main) versão 1.3
-088d033 (origin/main) lorem-ipsum.txt inicial
-```
 
 ##### Git pull --rebase
 
