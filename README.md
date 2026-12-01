@@ -157,6 +157,47 @@ Partindo do _branch_ _main_, com _commit_ executado:
 
 A realização do _merge_ não faz o _push_ para o servidor.
 
+##### Conflitos no merge: 
+
+Podem ocorrer conflitos entre _branches_ ao fazer um _merge_, p. ex., se um arquivo possui edições distintas num mesmo trecho. 
+
+Ao tentar fazer o _merge_, o git mostrará a mensagem de erro e o arquivo mostrará linhas como as abaixo: 
+```
+Badges ------------------ 
+<<<<<<< HEAD
+linha 4: ernani     # status no 'main'
+=======
+linha 4: rodrigo    # status no 'devel-teste'
+>>>>>>> devel-teste
+```
+
+As opção de solução são: 
+
+- Desistir do _merge_: 
+```
+git merge --abort # tenta cancelar o _merge_ em andamento e retornar ao estado anterior à operação
+    ou
+git reset --hard # redefine o índice e o diretório de trabalho para o _commit_ indicado, descartando alterações locais.
+```
+
+- Caso o conflito seja em poucas linhas de um arquivo, pode-se editá-lo diretamente ou manter apenas o conteúdo desejado, eliminando as linhas com '<<<<<<<', '>>>>>' e '======='. 
+  * Após, é preciso rodar novamente ```git add .``` e ```git commit -m ''```
+
+  - Caso haja mais conflitos num arquivo, pode-se usar as ferramentas disponíveis para gerenciar conflitos em _merge_: 
+    - Meld: 
+    ```
+    git config --global merge.tool meld
+    git mergetool
+    ```
+
+    - [P4merge](https://www.perforce.com/products/helix-core-apps/merge-diff-tool-p4merge): binário, não instalável, modo gráfico
+
+    - Vimdiff: app do Linux
+
+    - Fugitive.vim: plugin do Git para Vim
+
+  - Melhores ferramentas testadas: Meld (instalável) e P4merge (p4v - binário).
+
 #### Rebase
 
 Em projetos onde há fluxos de colaboração com vários _branches_, é comum ocorrer situações onde um colaborador cria um _branch_ de testes, a partir de um _commit_ do _main_, por exemplo, e após isso o _main_ segue recebendo _commits_. 
@@ -332,46 +373,6 @@ E o log do Git será esse:
 491e493 (HEAD -> main) versão 1.3
 088d033 (origin/main) lorem-ipsum.txt inicial
 ```
-##### Conflitos no merge: 
-
-Podem ocorrer conflitos entre _branches_ ao fazer um _merge_, p. ex., se um arquivo possui edições distintas num mesmo trecho. 
-
-Ao tentar fazer o _merge_, o git mostrará a mensagem de erro e o arquivo mostrará linhas como as abaixo: 
-```
-Badges ------------------ 
-<<<<<<< HEAD
-linha 4: ernani     # status no 'main'
-=======
-linha 4: rodrigo    # status no 'devel-teste'
->>>>>>> devel-teste
-```
-
-As opção de solução são: 
-
-- Desistir do _merge_: 
-```
-git merge --abort # tenta cancelar o _merge_ em andamento e retornar ao estado anterior à operação
-    ou
-git reset --hard # redefine o índice e o diretório de trabalho para o _commit_ indicado, descartando alterações locais.
-```
-
-- Caso o conflito seja em poucas linhas de um arquivo, pode-se editá-lo diretamente ou manter apenas o conteúdo desejado, eliminando as linhas com '<<<<<<<', '>>>>>' e '======='. 
-  * Após, é preciso rodar novamente ```git add .``` e ```git commit -m ''```
-
-  - Caso haja mais conflitos num arquivo, pode-se usar as ferramentas disponíveis para gerenciar conflitos em _merge_: 
-    - Meld: 
-    ```
-    git config --global merge.tool meld
-    git mergetool
-    ```
-
-    - [P4merge](https://www.perforce.com/products/helix-core-apps/merge-diff-tool-p4merge): binário, não instalável, modo gráfico
-
-    - Vimdiff: app do Linux
-
-    - Fugitive.vim: plugin do Git para Vim
-
-  - Melhores ferramentas testadas: Meld (instalável) e P4merge (p4v - binário).
 
 #### Configurações do Git:
 
