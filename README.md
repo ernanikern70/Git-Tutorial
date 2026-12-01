@@ -125,6 +125,7 @@ O avanço rápido ocorre quando não houve nenhuma alteração ou _commit_ no _b
 
 Por outro lado, se novos _commits_ foram gravados no _branch_ receptor enquanto você trabalhava em paralelo na sua funcionalidade, os históricos se tornaram divergentes. Nessa situação, o avanço rápido é impossível. 
 O Git recorre então ao algoritmo de mesclagem de três vias, comparando o _commit_ ancestral comum entre os dois ramos, o _commit_ mais recente do _branch_ receptor e o _commit_ mais recente do _branch_ que está sendo integrado. 
+
 O resultado dessa união é a criação de um novo _commit_ específico, denominado _merge commit_. Esse _commit_ especial possui uma assinatura topológica inconfundível: ele carrega pelo menos dois _commits_ pais, amarrando as duas histórias e preservando de forma cronológica e fidedigna exatamente quando a ramificação aconteceu e quando ela foi unificada.
 
 O _merge_ sempre deve ser executado no _branch_ de destino; o conteúdo de um _branch_ é mesclado no _branch_ atual.  
