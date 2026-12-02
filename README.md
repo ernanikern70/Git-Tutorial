@@ -48,29 +48,29 @@ Este guia descreve os passos recomendados para criar um projeto versionado com G
 
 #### Git vs GitHub: 
 
-*Git* é um sistema distribuído de controle de versão (_DVCS – Distributed Version Control System_), utilizado para registrar, organizar e controlar o histórico de alterações de arquivos de um projeto. Permite criar _branches_ (ramificações), realizar _merges_ (integração de alterações), comparar versões, recuperar estados anteriores e trabalhar simultaneamente em diferentes linhas de desenvolvimento. Suas operações podem ser realizadas localmente, sem necessidade de conexão com um servidor remoto.
+**Git** é um sistema distribuído de controle de versão (_DVCS – Distributed Version Control System_), utilizado para registrar, organizar e controlar o histórico de alterações de arquivos de um projeto. Permite criar _branches_ (ramificações), realizar _merges_ (integração de alterações), comparar versões, recuperar estados anteriores e trabalhar simultaneamente em diferentes linhas de desenvolvimento. Suas operações podem ser realizadas localmente, sem necessidade de conexão com um servidor remoto.
 
-*GitHub* é uma plataforma de hospedagem de repositórios _Git_, que oferece recursos para colaboração, gerenciamento e desenvolvimento de projetos de software. Além de armazenar repositórios remotos, disponibiliza ferramentas para revisão de código, acompanhamento de atividades, controle de tarefas e integração contínua.
+**GitHub** é uma plataforma de hospedagem de repositórios _Git_, que oferece recursos para colaboração, gerenciamento e desenvolvimento de projetos de software. Além de armazenar repositórios remotos, disponibiliza ferramentas para revisão de código, acompanhamento de atividades, controle de tarefas e integração contínua.
 
 Entre seus principais recursos estão:
 
-Star: permite marcar um repositório como favorito, facilitando sua identificação e demonstrando interesse pelo projeto. Também funciona como um indicador de popularidade.
+**Star**: permite marcar um repositório como favorito, facilitando sua identificação e demonstrando interesse pelo projeto. Também funciona como um indicador de popularidade.
 
-Fork: cria uma cópia independente de um repositório sob outra conta ou organização. É bastante utilizado para desenvolver modificações sem interferir no projeto original, permitindo posteriormente propor contribuições por meio de Pull Requests.
+**Fork**: cria uma cópia independente de um repositório sob outra conta ou organização. É bastante utilizado para desenvolver modificações sem interferir no projeto original, permitindo posteriormente propor contribuições por meio de _Pull Requests_.
 
-Clone: copia um repositório remoto para a máquina local, incluindo seus arquivos, referências e histórico de commits disponível no momento da clonagem. A partir daí, é possível trabalhar localmente e sincronizar alterações com o repositório remoto.
+**Clone**: copia um repositório remoto para a máquina local, incluindo seus arquivos, referências e histórico de _commits_ disponível no momento da clonagem. A partir daí, é possível trabalhar localmente e sincronizar alterações com o repositório remoto.
 
-Pull Request (PR): permite propor alterações em um repositório, possibilitando que outros colaboradores revisem o código, discutam modificações e aprovem sua integração ao projeto.
+**Pull Request (PR)**: permite propor alterações em um repositório, possibilitando que outros colaboradores revisem o código, discutam modificações e aprovem sua integração ao projeto.
 
-Issues: mecanismo de acompanhamento de tarefas, problemas, sugestões e solicitações relacionadas ao projeto. Permite registrar e discutir atividades que precisam ser realizadas.
+**Issues**: mecanismo de acompanhamento de tarefas, problemas, sugestões e solicitações relacionadas ao projeto. Permite registrar e discutir atividades que precisam ser realizadas.
 
-Labels: etiquetas utilizadas para classificar e organizar Issues e Pull Requests, como bug, enhancement e documentation.
+**Labels**: etiquetas utilizadas para classificar e organizar _Issues_ e _Pull Requests_, como bug, enhancement e documentation.
 
-Milestones: agrupam Issues e Pull Requests relacionados a um objetivo, versão ou etapa de desenvolvimento, permitindo acompanhar o progresso das atividades.
+**Milestones**: agrupam _Issues_ e _Pull Requests_ relacionados a um objetivo, versão ou etapa de desenvolvimento, permitindo acompanhar o progresso das atividades.
 
-Sincronização de um fork: após criar um fork, o repositório independente pode ser atualizado com as alterações realizadas no projeto original (upstream). Isso pode ser feito pela interface do GitHub ou localmente, configurando o repositório original como um remoto adicional (git remote add upstream ...) e utilizando operações como git fetch e git merge ou git rebase.
+Sincronização de um _fork_: após criar um _fork_, o repositório independente pode ser atualizado com as alterações realizadas no projeto original (_upstream_). Isso pode ser feito pela interface do _GitHub_ ou localmente, configurando o repositório original como um remoto adicional (_git remote add upstream_ ...) e utilizando operações como _git fetch_ e _git merge_ ou _git rebase_.
 
-Importante: Git e GitHub não são a mesma coisa. O Git é a ferramenta de controle de versão; o GitHub é uma plataforma que utiliza o Git e acrescenta recursos para hospedagem e colaboração em projetos.
+Importante: _Git_ e _GitHub_ não são a mesma coisa. O _Git_ é a ferramenta de controle de versão; o _GitHub_ é uma plataforma que utiliza o _Git_ e acrescenta recursos para hospedagem e colaboração em projetos.
 
 #### Arquivo README.md: 
 
