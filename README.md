@@ -48,17 +48,29 @@ Este guia descreve os passos recomendados para criar um projeto versionado com G
 
 #### Git vs GitHub: 
 
-O Git é um sistema de controle de versionamento utilizado via linha de comando. Ele pode versionar arquivos, criar _branches_, fazer _merge_ de alterações ao projeto principal, tudo isso apenas na máquina local do usuário. 
+*Git* é um sistema distribuído de controle de versão (_DVCS – Distributed Version Control System_), utilizado para registrar, organizar e controlar o histórico de alterações de arquivos de um projeto. Permite criar _branches_ (ramificações), realizar _merges_ (integração de alterações), comparar versões, recuperar estados anteriores e trabalhar simultaneamente em diferentes linhas de desenvolvimento. Suas operações podem ser realizadas localmente, sem necessidade de conexão com um servidor remoto.
 
-O GitHub é um dos repositórios remotos disponíveis para o Git, e tem um funcionamento semelhante a uma rede social, é possível seguir projetos (__star__), clonar projetos (_clone_), ou criar cópias de projetos (__fork__) para poder fazer alterações sem mudar o projeto principal.  
+*GitHub* é uma plataforma de hospedagem de repositórios _Git_, que oferece recursos para colaboração, gerenciamento e desenvolvimento de projetos de software. Além de armazenar repositórios remotos, disponibiliza ferramentas para revisão de código, acompanhamento de atividades, controle de tarefas e integração contínua.
 
-Após fazer o __fork__ de um projeto, ele ainda pode ser atualizado conforme o projeto original, através de _git pull_ ou via GitHub. 
+Entre seus principais recursos estão:
 
-A clonagem de um projeto (_clone_) trás para a máquina local o projeto completo, com seus commits, logs, e todo o histórico presente no momento da clonagem. 
+Star: permite marcar um repositório como favorito, facilitando sua identificação e demonstrando interesse pelo projeto. Também funciona como um indicador de popularidade.
 
-O GitHub permite a abertura de __Issues__ (problemas), onde os colaboradores podem informar questões a serem corrigidas. 
+Fork: cria uma cópia independente de um repositório sob outra conta ou organização. É bastante utilizado para desenvolver modificações sem interferir no projeto original, permitindo posteriormente propor contribuições por meio de Pull Requests.
 
-Nas _Issues_ criadas o dono do repositório pode adicionar _labels_ e _milestones_, semelhantemente ao _GitLab_.
+Clone: copia um repositório remoto para a máquina local, incluindo seus arquivos, referências e histórico de commits disponível no momento da clonagem. A partir daí, é possível trabalhar localmente e sincronizar alterações com o repositório remoto.
+
+Pull Request (PR): permite propor alterações em um repositório, possibilitando que outros colaboradores revisem o código, discutam modificações e aprovem sua integração ao projeto.
+
+Issues: mecanismo de acompanhamento de tarefas, problemas, sugestões e solicitações relacionadas ao projeto. Permite registrar e discutir atividades que precisam ser realizadas.
+
+Labels: etiquetas utilizadas para classificar e organizar Issues e Pull Requests, como bug, enhancement e documentation.
+
+Milestones: agrupam Issues e Pull Requests relacionados a um objetivo, versão ou etapa de desenvolvimento, permitindo acompanhar o progresso das atividades.
+
+Sincronização de um fork: após criar um fork, o repositório independente pode ser atualizado com as alterações realizadas no projeto original (upstream). Isso pode ser feito pela interface do GitHub ou localmente, configurando o repositório original como um remoto adicional (git remote add upstream ...) e utilizando operações como git fetch e git merge ou git rebase.
+
+Importante: Git e GitHub não são a mesma coisa. O Git é a ferramenta de controle de versão; o GitHub é uma plataforma que utiliza o Git e acrescenta recursos para hospedagem e colaboração em projetos.
 
 #### Arquivo README.md: 
 
