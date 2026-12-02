@@ -23,6 +23,7 @@
 - [Criação de Projeto](#criação-de-projeto)
 - [Comandos Úteis](#comandos-úteis)
 - [Ferramentas Gráficas](#ferramentas-gráficas)
+- [Gitlab CI/CD](gitlab/README.md)
 
 ---
 <!---
@@ -45,11 +46,15 @@ Este guia descreve os passos recomendados para criar um projeto versionado com G
 -->
 ## Definições
 
-#### Características do GitHub: 
+#### Git vs GitHub: 
 
-O GitHub, que é um dos repositórios remotos disponíveis para o Git, além de ter essa função e controle de versionamento, tem um funcionamento semelhante a uma rede social, é possível seguir projetos (__star__), ou criar cópias de projetos (__fork__) para poder fazer alterações sem mudar o projeto principal.  
+O Git é um sistema de controle de versionamento utilizado via linha de comando. Ele pode versionar arquivos, criar _branches_, fazer _merge_ de alterações ao projeto principal, tudo isso apenas na máquina local do usuário. 
+
+O GitHub é um dos repositórios remotos disponíveis para o Git, e tem um funcionamento semelhante a uma rede social, é possível seguir projetos (__star__), clonar projetos (_clone_), ou criar cópias de projetos (__fork__) para poder fazer alterações sem mudar o projeto principal.  
 
 Após fazer o __fork__ de um projeto, ele ainda pode ser atualizado conforme o projeto original, através de _git pull_ ou via GitHub. 
+
+A clonagem de um projeto (_clone_) trás para a máquina local o projeto completo, com seus commits, logs, e todo o histórico presente no momento da clonagem. 
 
 O GitHub permite a abertura de __Issues__ (problemas), onde os colaboradores podem informar questões a serem corrigidas. 
 
